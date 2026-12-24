@@ -1,0 +1,69 @@
+{
+  "version": "2.0-task2",
+  "filters": [
+    {
+      "filterId": "NATURAL_CLEAN",
+      "displayName": "自然通透",
+      "suitableScenes": ["PORTRAIT", "LANDSCAPE", "ARCHITECTURE", "OTHER"],
+      "styleSummary": "保持真实色彩与自然反差，适度提升通透度与微反差，不强行改变原有色温氛围。",
+      "bestFor": "光线条件良好、色彩还原准确，只需轻微提亮清晰感与纯净度的日常纪实和风光照片。",
+      "avoidWhen": "追求强烈复古胶片、极简黑白或浓郁电影色调，或原片已出现明显高饱和溢出时。"
+    },
+    {
+      "filterId": "SOFT_PORTRAIT",
+      "displayName": "柔和人像",
+      "suitableScenes": ["PORTRAIT", "OTHER"],
+      "styleSummary": "柔和高光过渡并适度提亮暗部，抑制生硬反差，重点保护肤色干净与眼神柔和。",
+      "bestFor": "逆光或硬光下的人像摄影、需要柔和肤质过渡的近景半身或特写人像。",
+      "avoidWhen": "需要硬朗高反差线条的建筑几何、高饱和美食或强调强反差纹理的风光大片。"
+    },
+    {
+      "filterId": "WARM_FILM",
+      "displayName": "暖调胶片",
+      "suitableScenes": ["PORTRAIT", "LANDSCAPE", "FOOD", "OTHER"],
+      "styleSummary": "赋予画面柔和的琥珀暖调与轻度暗部灰阶抬升，呈现怀旧、温暖的日落或人文情绪。",
+      "bestFor": "黄金时段光线、街拍人文、日系暖调人像以及希望增强故事感的生活记录。",
+      "avoidWhen": "需要冷静现代感、纯白极简建筑，或画面本身已严重偏黄偏红需要降温校正时。"
+    },
+    {
+      "filterId": "COOL_CINEMA",
+      "displayName": "冷调电影",
+      "suitableScenes": ["NIGHT", "ARCHITECTURE", "LANDSCAPE", "OTHER"],
+      "styleSummary": "压暗暗部并融入青蓝冷调阴影，保留中性或微暖高光，强化电影感与沉静都市氛围。",
+      "bestFor": "阴雨天街拍、现代玻璃幕墙建筑、冷暖撞色夜景或偏向克制疏离情绪的风光片。",
+      "avoidWhen": "需要温暖食欲感的美食照片，或需要健康红润气色呈现的常规人像特写。"
+    },
+    {
+      "filterId": "LANDSCAPE_VIVID",
+      "displayName": "清透风光",
+      "suitableScenes": ["LANDSCAPE", "ARCHITECTURE"],
+      "styleSummary": "增强天空层次与远景空气感，适度强化蓝绿冷暖分离度，使大场景更具空间张力。",
+      "bestFor": "晴朗或少云的户外山川、海景、晴天城市地标与需要强化立体纵深的风光照片。",
+      "avoidWhen": "室内人像、美食特写，或原片天空色彩已接近过饱和失真边缘时。"
+    },
+    {
+      "filterId": "FOOD_WARM_FRESH",
+      "displayName": "诱人美食",
+      "suitableScenes": ["FOOD", "OTHER"],
+      "styleSummary": "温和校正偏冷或偏绿白平衡，提升暖色系鲜活度与表面油润微反差，突出食材质感。",
+      "bestFor": "室内混合光源下拍摄的餐食、甜品、咖啡及需要突出新鲜食欲感与质感的产品静物。",
+      "avoidWhen": "冷峻建筑摄影、夜景霓虹或追求低饱和性冷淡风的人像作品。"
+    },
+    {
+      "filterId": "NIGHT_NEON_BALANCE",
+      "displayName": "夜景平衡",
+      "suitableScenes": ["NIGHT", "ARCHITECTURE", "OTHER"],
+      "styleSummary": "有效收敛灯牌与霓虹高光溢出，同时维持暗夜深邃感与冷暖霓虹灯光的纯净对比。",
+      "bestFor": "城市夜景、街边霓虹招牌、夜间建筑灯光以及明暗反差极大的夜拍场景。",
+      "avoidWhen": "白天柔和自然光人像、高调明亮风光或需要大幅整体提亮的极暗剪影。"
+    },
+    {
+      "filterId": "MINIMAL_BW",
+      "displayName": "极简黑白",
+      "suitableScenes": ["ARCHITECTURE", "PORTRAIT", "OTHER", "NIGHT"],
+      "styleSummary": "去除色彩干扰，通过扎实黑位与明暗灰阶过渡突出几何线条、光影反差与情绪张力。",
+      "bestFor": "强光影对比的建筑几何、杂色较多的街头纪实、情绪肖像或极简线条构图。",
+      "avoidWhen": "色彩本身为核心卖点的美食、日落晚霞风光或强调色彩氛围的作品。"
+    }
+  ]
+}
