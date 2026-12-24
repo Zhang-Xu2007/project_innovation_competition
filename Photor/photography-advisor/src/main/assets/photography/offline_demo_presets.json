@@ -1,0 +1,281 @@
+{
+  "version": "1.0-task3",
+  "presets": [
+    {
+      "sceneType": "PORTRAIT",
+      "summary": "主体光线柔和且背景过渡自然，建议适度平衡面部暗部与高光层次以提升人像通透感。",
+      "strengths": [
+        "主体在画面中具备明确视觉焦点，明暗过渡较为温和",
+        "背景色彩与主体未形成强烈冲突，适合保留柔和人像氛围"
+      ],
+      "issues": [
+        {
+          "category": "LIGHTING",
+          "severity": "LOW",
+          "actionType": "POST_EDIT",
+          "title": "主体暗部层次可进一步提亮",
+          "evidence": "结合本地像素暗部占比与亮度分布统计，阴影区细节尚有温和提亮空间",
+          "suggestion": "适度提亮阴影并柔和高光过渡，保持肤色自然质感"
+        }
+      ],
+      "shootingSuggestions": [
+        "拍摄人像时可引导人物面向侧逆光或窗边柔和漫射光，增强眼神光与立体感",
+        "注意预留头顶适度留白并避开背景杂物穿帮"
+      ],
+      "editingAdjustments": [
+        {
+          "target": "SHADOWS",
+          "direction": "INCREASE",
+          "reason": "温和提亮人物面部或衣着暗部层次，避免暗部沉闷",
+          "suggestedValue": null
+        },
+        {
+          "target": "HIGHLIGHTS",
+          "direction": "DECREASE",
+          "reason": "柔和背景高光边缘，让主体更突显",
+          "suggestedValue": null
+        }
+      ],
+      "recommendedFilters": [
+        {
+          "filterId": "SOFT_PORTRAIT",
+          "reason": "柔和高光并适度提亮暗部，适合保持柔和自然的人像质感"
+        },
+        {
+          "filterId": "WARM_FILM",
+          "reason": "若偏爱温暖故事感，可作为人像氛围备选"
+        }
+      ]
+    },
+    {
+      "sceneType": "LANDSCAPE",
+      "summary": "画面明暗跨度宽广、色域层次丰富，适合通过收敛高光并强化远近层次提升风光通透度。",
+      "strengths": [
+        "亮部与暗部具备较大的动态跨度，画面层次基础良好",
+        "色彩饱和度分布适合自然风光表达，无明显色彩失真感"
+      ],
+      "issues": [
+        {
+          "category": "EXPOSURE",
+          "severity": "LOW",
+          "actionType": "POST_EDIT",
+          "title": "亮部区域可适当收敛保留云层/水面细节",
+          "evidence": "本地像素统计显示高光比例偏高或亮度跨度较大，天空与亮面细节可进一步压实",
+          "suggestion": "适度压低高光并微调反差，避免过饱和导致色彩失真"
+        }
+      ],
+      "shootingSuggestions": [
+        "拍摄大场景风光时可纳入前景引导线并核对地平线水平度",
+        "日出日落或强光环境下可点击天空测光后轻微欠曝以保护高光"
+      ],
+      "editingAdjustments": [
+        {
+          "target": "HIGHLIGHTS",
+          "direction": "DECREASE",
+          "reason": "回收天空或高亮水面细节，避免死白溢出",
+          "suggestedValue": null
+        },
+        {
+          "target": "CONTRAST",
+          "direction": "INCREASE",
+          "reason": "适度增强中景与远景之间的空气透视层次",
+          "suggestedValue": null
+        }
+      ],
+      "recommendedFilters": [
+        {
+          "filterId": "LANDSCAPE_VIVID",
+          "reason": "强化户外冷暖层次与空间通透度，契合风光照片"
+        },
+        {
+          "filterId": "NATURAL_CLEAN",
+          "reason": "若原片色彩已足够丰富，推荐自然通透以保持真实还原"
+        }
+      ]
+    },
+    {
+      "sceneType": "FOOD",
+      "summary": "画面整体色调偏暖润且色彩饱和度较高，可通过微调暖色与局部微反差突出食材新鲜质感。",
+      "strengths": [
+        "红蓝比例与饱和度呈现温暖明快的色彩倾向，具备良好食欲感基础",
+        "主体区域明暗适中，适合表现食物表面光泽与纹理"
+      ],
+      "issues": [
+        {
+          "category": "COLOR",
+          "severity": "LOW",
+          "actionType": "POST_EDIT",
+          "title": "色温与纹理质感可进一步精细平衡",
+          "evidence": "结合本地红蓝比与饱和度统计，微调白平衡和锐度能更突出食材新鲜度",
+          "suggestion": "保持暖润白平衡基调并轻度提升微反差，避免边缘杂物分散视线"
+        }
+      ],
+      "shootingSuggestions": [
+        "立体餐品推荐采用45度俯侧视角，拼盘或饮品可尝试90度垂直俯拍",
+        "拍摄前顺手清理桌面边缘纸巾或半截餐具，保持构图整洁"
+      ],
+      "editingAdjustments": [
+        {
+          "target": "WHITE_BALANCE",
+          "direction": "ADJUST",
+          "reason": "确保白色餐具干净不偏青绿，同时保留食材温暖色泽",
+          "suggestedValue": null
+        },
+        {
+          "target": "SHARPNESS",
+          "direction": "INCREASE",
+          "reason": "适度强化食材表面纹理与油润光泽",
+          "suggestedValue": null
+        }
+      ],
+      "recommendedFilters": [
+        {
+          "filterId": "FOOD_WARM_FRESH",
+          "reason": "提升暖色鲜活度与食材微反差，最契合美食主题"
+        },
+        {
+          "filterId": "WARM_FILM",
+          "reason": "适合桌面咖啡或烘焙类的温馨复古记录"
+        }
+      ]
+    },
+    {
+      "sceneType": "NIGHT",
+      "summary": "画面整体呈低亮度暗调特征并包含局部亮部高光，符合夜间光影结构，重点在于压制灯牌溢出与控制暗部纯净度。",
+      "strengths": [
+        "保留了夜景深邃暗调与亮部光源之间的光影氛围对比",
+        "整体未因强行提亮而丢失夜间静谧感"
+      ],
+      "issues": [
+        {
+          "category": "EXPOSURE",
+          "severity": "MEDIUM",
+          "actionType": "POST_EDIT",
+          "title": "夜间强光源高光建议适度收敛",
+          "evidence": "低平均亮度伴随局部高光占比，灯牌或路灯边缘易产生轻微光晕溢出",
+          "suggestion": "压低高光恢复招牌与灯饰轮廓，同时克制降噪以免涂抹主体细节"
+        }
+      ],
+      "shootingSuggestions": [
+        "夜拍时利用建筑物、栏杆或橱窗稳定机身，并点击最亮灯牌对焦下拉曝光",
+        "善用街边冷暖光源对比增强夜晚城市氛围"
+      ],
+      "editingAdjustments": [
+        {
+          "target": "HIGHLIGHTS",
+          "direction": "DECREASE",
+          "reason": "抑制霓虹灯牌和路灯高光溢出，保留文字与灯饰结构",
+          "suggestedValue": null
+        },
+        {
+          "target": "NOISE_REDUCTION",
+          "direction": "INCREASE",
+          "reason": "温和抑制暗夜天空或暗部区域的彩色噪点",
+          "suggestedValue": null
+        }
+      ],
+      "recommendedFilters": [
+        {
+          "filterId": "NIGHT_NEON_BALANCE",
+          "reason": "在保留暗夜深邃感的同时有效收敛高光灯牌"
+        },
+        {
+          "filterId": "COOL_CINEMA",
+          "reason": "适合强化都市夜色中的青蓝冷调电影氛围"
+        }
+      ]
+    },
+    {
+      "sceneType": "ARCHITECTURE",
+      "summary": "画面具备明确的明暗结构反差与冷静色调倾向，适合通过几何线条校准与灰阶反差突出空间秩序感。",
+      "strengths": [
+        "低饱和或中性偏冷的色调与明暗分布有助于聚焦结构与线条",
+        "光影边界清晰，适合呈现建筑体块与材质肌理"
+      ],
+      "issues": [
+        {
+          "category": "PERSPECTIVE",
+          "severity": "LOW",
+          "actionType": "POST_EDIT",
+          "title": "建议复核垂直线条与边框规整度",
+          "evidence": "建筑与几何题材对水平线及垂直透视敏感，轻微裁切校正可明显提升严谨度",
+          "suggestion": "使用裁剪拉直工具校正水平和垂直线，并清理边角干扰元素"
+        }
+      ],
+      "shootingSuggestions": [
+        "拍摄建筑立面时尽量保持机身垂直，避免仰拍造成的强烈梯形汇聚",
+        "利用台阶、走廊或光影投射构建对称或引导线构图"
+      ],
+      "editingAdjustments": [
+        {
+          "target": "CROP_STRAIGHTEN",
+          "direction": "ADJUST",
+          "reason": "保持建筑水平与垂直结构工整，裁去边缘多余干扰",
+          "suggestedValue": null
+        },
+        {
+          "target": "CONTRAST",
+          "direction": "INCREASE",
+          "reason": "增强建筑受光面与背光面之间的几何立体感",
+          "suggestedValue": null
+        }
+      ],
+      "recommendedFilters": [
+        {
+          "filterId": "COOL_CINEMA",
+          "reason": "强化现代建筑的冷静质感与空间秩序感"
+        },
+        {
+          "filterId": "MINIMAL_BW",
+          "reason": "去除多余杂色干扰，纯粹突出建筑几何线条与光影结构"
+        }
+      ]
+    },
+    {
+      "sceneType": "OTHER",
+      "summary": "画面曝光分布较为均衡、色彩过渡自然，可通过轻度反差微调与边框整理进一步聚焦视觉主体。",
+      "strengths": [
+        "平均亮度与明暗分布较为平稳，基础曝光具备良好可塑性",
+        "画面色彩倾向克制自然，便于按个人审美做轻量化风格微调"
+      ],
+      "issues": [
+        {
+          "category": "COMPOSITION",
+          "severity": "LOW",
+          "actionType": "POST_EDIT",
+          "title": "可通过微调反差与裁剪强化主体焦点",
+          "evidence": "整体亮度跨度偏稳健，适度增强主体明暗对比可让画面更有记忆点",
+          "suggestion": "轻微提升对比度并检查四周边框，裁去与主体无关的边缘杂物"
+        }
+      ],
+      "shootingSuggestions": [
+        "抓拍或静物拍摄时尽量靠近主体或切换干净角度，减少背景干扰",
+        "留意侧光方向与地面投影，提升画面的空间故事感"
+      ],
+      "editingAdjustments": [
+        {
+          "target": "CONTRAST",
+          "direction": "INCREASE",
+          "reason": "提升主体与背景之间的视觉分离度",
+          "suggestedValue": null
+        },
+        {
+          "target": "CROP_STRAIGHTEN",
+          "direction": "ADJUST",
+          "reason": "收紧构图边框，让主体处于更舒适的视觉重心",
+          "suggestedValue": null
+        }
+      ],
+      "recommendedFilters": [
+        {
+          "filterId": "NATURAL_CLEAN",
+          "reason": "自然通透的风格最适合保留日常纪实与静物的真实质感"
+        },
+        {
+          "filterId": "WARM_FILM",
+          "reason": "若希望增强生活纪实的温暖情绪感，可选用暖调胶片"
+        }
+      ]
+    }
+  ]
+}

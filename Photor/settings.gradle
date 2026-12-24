@@ -1,0 +1,11 @@
+pluginManagement {
+ repositories { google(); mavenCentral(); gradlePluginPortal() }
+ resolutionStrategy { eachPlugin { if(requested.id.id=="org.jetbrains.kotlin.plugin.serialization") useModule("org.jetbrains.kotlin:kotlin-serialization:2.0.21"); if(requested.id.id=="com.google.devtools.ksp") useModule("com.google.devtools.ksp:symbol-processing-gradle-plugin:2.0.21-1.0.28"); if(requested.id.id=="com.android.application") useModule("com.android.tools.build:gradle:8.7.3") } }
+}
+dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+rootProject.name="Photor"
+
+
+include(":photography-advisor")
+
+

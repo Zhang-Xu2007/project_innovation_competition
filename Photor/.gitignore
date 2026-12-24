@@ -1,0 +1,50 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ（个人配置）
+.idea/
+*.iml
+.navigation/
+
+# 本机 SDK 路径
+local.properties
+
+# 安装包与产物
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# 签名与密钥
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+google-services.json
+.env
+.env.*
+
+# 本地数据库（含账号与作品，如 server/studio.db）
+*.db
+*.db-*
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+
+# 历史源码快照
+archive/
+
+
+# 系统文件
+.DS_Store
+Thumbs.db
