@@ -1,0 +1,1388 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "e449a7091cd5cc3cf686de0b8e4ba1da",
+    "entities": [
+      {
+        "tableName": "photo",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`photo_id` TEXT NOT NULL, `content_hash` TEXT NOT NULL, `taken_at_epoch_ms` INTEGER, `zone_id` TEXT, `time_source` TEXT NOT NULL, `raw_lat_wgs84` REAL, `raw_lon_wgs84` REAL, `input_rev` INTEGER NOT NULL, `imported_at_epoch_ms` INTEGER NOT NULL, `is_junk_excluded` INTEGER NOT NULL, `active_annotation_key` TEXT, PRIMARY KEY(`photo_id`), FOREIGN KEY(`active_annotation_key`) REFERENCES `annotation`(`annotation_key`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "contentHash",
+            "columnName": "content_hash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "takenAtEpochMs",
+            "columnName": "taken_at_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "zoneId",
+            "columnName": "zone_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "timeSource",
+            "columnName": "time_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawLatWgs84",
+            "columnName": "raw_lat_wgs84",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "rawLonWgs84",
+            "columnName": "raw_lon_wgs84",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "inputRev",
+            "columnName": "input_rev",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importedAtEpochMs",
+            "columnName": "imported_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isJunkExcluded",
+            "columnName": "is_junk_excluded",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeAnnotationKey",
+            "columnName": "active_annotation_key",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "photo_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_photo_content_hash",
+            "unique": true,
+            "columnNames": [
+              "content_hash"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_photo_content_hash` ON `${TABLE_NAME}` (`content_hash`)"
+          },
+          {
+            "name": "index_photo_taken_at_epoch_ms_photo_id",
+            "unique": false,
+            "columnNames": [
+              "taken_at_epoch_ms",
+              "photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_photo_taken_at_epoch_ms_photo_id` ON `${TABLE_NAME}` (`taken_at_epoch_ms`, `photo_id`)"
+          },
+          {
+            "name": "index_photo_active_annotation_key",
+            "unique": false,
+            "columnNames": [
+              "active_annotation_key"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_photo_active_annotation_key` ON `${TABLE_NAME}` (`active_annotation_key`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "annotation",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "active_annotation_key"
+            ],
+            "referencedColumns": [
+              "annotation_key"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "source_ref",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`uri` TEXT NOT NULL, `photo_id` TEXT NOT NULL, `volume` TEXT, `media_store_id` INTEGER, `generation` INTEGER, `access_state` TEXT NOT NULL, `mime_type` TEXT NOT NULL, `granted_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`uri`), FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "uri",
+            "columnName": "uri",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "volume",
+            "columnName": "volume",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "mediaStoreId",
+            "columnName": "media_store_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "generation",
+            "columnName": "generation",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "accessState",
+            "columnName": "access_state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mimeType",
+            "columnName": "mime_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grantedAtEpochMs",
+            "columnName": "granted_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "uri"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_source_ref_volume_media_store_id",
+            "unique": false,
+            "columnNames": [
+              "volume",
+              "media_store_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_source_ref_volume_media_store_id` ON `${TABLE_NAME}` (`volume`, `media_store_id`)"
+          },
+          {
+            "name": "index_source_ref_access_state_granted_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "access_state",
+              "granted_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_source_ref_access_state_granted_at_epoch_ms` ON `${TABLE_NAME}` (`access_state`, `granted_at_epoch_ms`)"
+          },
+          {
+            "name": "index_source_ref_photo_id",
+            "unique": false,
+            "columnNames": [
+              "photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_source_ref_photo_id` ON `${TABLE_NAME}` (`photo_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "place_fix",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`photo_id` TEXT NOT NULL, `neighbor_photo_id` TEXT, `city` TEXT, `district` TEXT, `poi` TEXT, `location_source` TEXT NOT NULL, `confidence` REAL NOT NULL, `is_locked_by_user` INTEGER NOT NULL, `rev` INTEGER NOT NULL, PRIMARY KEY(`photo_id`), FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`neighbor_photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "neighborPhotoId",
+            "columnName": "neighbor_photo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "city",
+            "columnName": "city",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "district",
+            "columnName": "district",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "poi",
+            "columnName": "poi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "locationSource",
+            "columnName": "location_source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isLockedByUser",
+            "columnName": "is_locked_by_user",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rev",
+            "columnName": "rev",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "photo_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_place_fix_city_location_source",
+            "unique": false,
+            "columnNames": [
+              "city",
+              "location_source"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_place_fix_city_location_source` ON `${TABLE_NAME}` (`city`, `location_source`)"
+          },
+          {
+            "name": "index_place_fix_neighbor_photo_id",
+            "unique": false,
+            "columnNames": [
+              "neighbor_photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_place_fix_neighbor_photo_id` ON `${TABLE_NAME}` (`neighbor_photo_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          },
+          {
+            "table": "photo",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "neighbor_photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "annotation",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`annotation_key` TEXT NOT NULL, `photo_id` TEXT NOT NULL, `model_version` TEXT NOT NULL, `prompt_version` TEXT NOT NULL, `schema_version` TEXT NOT NULL, `input_digest` TEXT NOT NULL, `tags_json` TEXT NOT NULL, `aesthetic_score` REAL NOT NULL, `representative_score` REAL NOT NULL, `caption` TEXT NOT NULL, `created_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`annotation_key`), FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "annotationKey",
+            "columnName": "annotation_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "model_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "promptVersion",
+            "columnName": "prompt_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schema_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inputDigest",
+            "columnName": "input_digest",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tagsJson",
+            "columnName": "tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aestheticScore",
+            "columnName": "aesthetic_score",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "representativeScore",
+            "columnName": "representative_score",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "caption",
+            "columnName": "caption",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "created_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "annotation_key"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_annotation_photo_id_created_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "photo_id",
+              "created_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_annotation_photo_id_created_at_epoch_ms` ON `${TABLE_NAME}` (`photo_id`, `created_at_epoch_ms`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "photo_people_note",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`photo_id` TEXT NOT NULL, `label` TEXT NOT NULL, `updated_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`photo_id`, `label`), FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updated_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "photo_id",
+            "label"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_photo_people_note_label",
+            "unique": false,
+            "columnNames": [
+              "label"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_photo_people_note_label` ON `${TABLE_NAME}` (`label`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "anchor",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`anchor_id` TEXT NOT NULL, `kind` TEXT NOT NULL, `candidate_key` TEXT NOT NULL, `phase` TEXT, `primary_city` TEXT, `dest_lat` REAL, `dest_lon` REAL, `title` TEXT NOT NULL, `summary` TEXT, `start_epoch_ms` INTEGER, `end_epoch_ms` INTEGER, `last_away_epoch_ms` INTEGER, `grace_until_epoch_ms` INTEGER, `signal_at_epoch_ms` INTEGER, `generation_reason` TEXT NOT NULL, `perspective` TEXT NOT NULL, `data_origin` TEXT NOT NULL, `rev` INTEGER NOT NULL, `published_rev` INTEGER, `cover_photo_id` TEXT, `actual_time_span_label` TEXT, `is_cold_start_fallback` INTEGER NOT NULL, PRIMARY KEY(`anchor_id`), FOREIGN KEY(`cover_photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "anchorId",
+            "columnName": "anchor_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "candidateKey",
+            "columnName": "candidate_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "phase",
+            "columnName": "phase",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "primaryCity",
+            "columnName": "primary_city",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "destLat",
+            "columnName": "dest_lat",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "destLon",
+            "columnName": "dest_lon",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summary",
+            "columnName": "summary",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "startEpochMs",
+            "columnName": "start_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "endEpochMs",
+            "columnName": "end_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastAwayEpochMs",
+            "columnName": "last_away_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "graceUntilEpochMs",
+            "columnName": "grace_until_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "signalAtEpochMs",
+            "columnName": "signal_at_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "generationReason",
+            "columnName": "generation_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "perspective",
+            "columnName": "perspective",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataOrigin",
+            "columnName": "data_origin",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rev",
+            "columnName": "rev",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "publishedRev",
+            "columnName": "published_rev",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "coverPhotoId",
+            "columnName": "cover_photo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "actualTimeSpanLabel",
+            "columnName": "actual_time_span_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isColdStartFallback",
+            "columnName": "is_cold_start_fallback",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "anchor_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_anchor_kind_phase_end_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "kind",
+              "phase",
+              "end_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_anchor_kind_phase_end_epoch_ms` ON `${TABLE_NAME}` (`kind`, `phase`, `end_epoch_ms`)"
+          },
+          {
+            "name": "index_anchor_cover_photo_id",
+            "unique": false,
+            "columnNames": [
+              "cover_photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_anchor_cover_photo_id` ON `${TABLE_NAME}` (`cover_photo_id`)"
+          },
+          {
+            "name": "index_anchor_candidate_key",
+            "unique": true,
+            "columnNames": [
+              "candidate_key"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_anchor_candidate_key` ON `${TABLE_NAME}` (`candidate_key`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "photo",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "cover_photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "anchor_member",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`anchor_id` TEXT NOT NULL, `photo_id` TEXT NOT NULL, `rank_score` REAL NOT NULL, `selected_reason` TEXT NOT NULL, `is_excluded` INTEGER NOT NULL, `added_manually` INTEGER NOT NULL, PRIMARY KEY(`anchor_id`, `photo_id`), FOREIGN KEY(`anchor_id`) REFERENCES `anchor`(`anchor_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "anchorId",
+            "columnName": "anchor_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rankScore",
+            "columnName": "rank_score",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "selectedReason",
+            "columnName": "selected_reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isExcluded",
+            "columnName": "is_excluded",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "addedManually",
+            "columnName": "added_manually",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "anchor_id",
+            "photo_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_anchor_member_anchor_id_is_excluded_rank_score",
+            "unique": false,
+            "columnNames": [
+              "anchor_id",
+              "is_excluded",
+              "rank_score"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_anchor_member_anchor_id_is_excluded_rank_score` ON `${TABLE_NAME}` (`anchor_id`, `is_excluded`, `rank_score`)"
+          },
+          {
+            "name": "index_anchor_member_photo_id",
+            "unique": false,
+            "columnNames": [
+              "photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_anchor_member_photo_id` ON `${TABLE_NAME}` (`photo_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "anchor",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "anchor_id"
+            ],
+            "referencedColumns": [
+              "anchor_id"
+            ]
+          },
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "recap_section",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`section_id` TEXT NOT NULL, `anchor_id` TEXT NOT NULL, `local_day` TEXT, `day_slot` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, `heading` TEXT NOT NULL, `narrative` TEXT NOT NULL, `poetic_quote` TEXT, `tags_json` TEXT NOT NULL, `input_digest` TEXT NOT NULL, PRIMARY KEY(`section_id`), FOREIGN KEY(`anchor_id`) REFERENCES `anchor`(`anchor_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "sectionId",
+            "columnName": "section_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anchorId",
+            "columnName": "anchor_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localDay",
+            "columnName": "local_day",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "daySlot",
+            "columnName": "day_slot",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "heading",
+            "columnName": "heading",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "narrative",
+            "columnName": "narrative",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "poeticQuote",
+            "columnName": "poetic_quote",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tagsJson",
+            "columnName": "tags_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inputDigest",
+            "columnName": "input_digest",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "section_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_recap_section_anchor_id_ordinal",
+            "unique": true,
+            "columnNames": [
+              "anchor_id",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_recap_section_anchor_id_ordinal` ON `${TABLE_NAME}` (`anchor_id`, `ordinal`)"
+          },
+          {
+            "name": "index_recap_section_anchor_id_local_day_day_slot",
+            "unique": false,
+            "columnNames": [
+              "anchor_id",
+              "local_day",
+              "day_slot"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recap_section_anchor_id_local_day_day_slot` ON `${TABLE_NAME}` (`anchor_id`, `local_day`, `day_slot`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "anchor",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "anchor_id"
+            ],
+            "referencedColumns": [
+              "anchor_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "section_photo",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`section_id` TEXT NOT NULL, `photo_id` TEXT NOT NULL, `ordinal` INTEGER NOT NULL, PRIMARY KEY(`section_id`, `photo_id`), FOREIGN KEY(`section_id`) REFERENCES `recap_section`(`section_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "sectionId",
+            "columnName": "section_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "section_id",
+            "photo_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_section_photo_section_id_ordinal",
+            "unique": true,
+            "columnNames": [
+              "section_id",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_section_photo_section_id_ordinal` ON `${TABLE_NAME}` (`section_id`, `ordinal`)"
+          },
+          {
+            "name": "index_section_photo_photo_id",
+            "unique": false,
+            "columnNames": [
+              "photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_section_photo_photo_id` ON `${TABLE_NAME}` (`photo_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "recap_section",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "section_id"
+            ],
+            "referencedColumns": [
+              "section_id"
+            ]
+          },
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "place_knowledge_cache",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`cache_id` TEXT NOT NULL, `entity_name` TEXT NOT NULL, `city` TEXT, `entity_type` TEXT NOT NULL, `lang` TEXT NOT NULL, `source_version` TEXT NOT NULL, `brief_text` TEXT NOT NULL, `poetic_line` TEXT NOT NULL, `evidence_json` TEXT NOT NULL, `verification_level` TEXT NOT NULL, `fetched_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`cache_id`))",
+        "fields": [
+          {
+            "fieldPath": "cacheId",
+            "columnName": "cache_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityName",
+            "columnName": "entity_name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "city",
+            "columnName": "city",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entity_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lang",
+            "columnName": "lang",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceVersion",
+            "columnName": "source_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "briefText",
+            "columnName": "brief_text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "poeticLine",
+            "columnName": "poetic_line",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "evidenceJson",
+            "columnName": "evidence_json",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verificationLevel",
+            "columnName": "verification_level",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fetchedAtEpochMs",
+            "columnName": "fetched_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "cache_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_place_knowledge_cache_entity_name_city_entity_type_lang_source_version",
+            "unique": true,
+            "columnNames": [
+              "entity_name",
+              "city",
+              "entity_type",
+              "lang",
+              "source_version"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_place_knowledge_cache_entity_name_city_entity_type_lang_source_version` ON `${TABLE_NAME}` (`entity_name`, `city`, `entity_type`, `lang`, `source_version`)"
+          }
+        ]
+      },
+      {
+        "tableName": "user_edit",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`edit_id` TEXT NOT NULL, `anchor_id` TEXT NOT NULL, `target_key` TEXT NOT NULL, `field` TEXT NOT NULL, `value` TEXT, `is_hidden` INTEGER NOT NULL, `is_orphaned` INTEGER NOT NULL, `rev` INTEGER NOT NULL, `updated_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`edit_id`), FOREIGN KEY(`anchor_id`) REFERENCES `anchor`(`anchor_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "editId",
+            "columnName": "edit_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anchorId",
+            "columnName": "anchor_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetKey",
+            "columnName": "target_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "field",
+            "columnName": "field",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isHidden",
+            "columnName": "is_hidden",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isOrphaned",
+            "columnName": "is_orphaned",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rev",
+            "columnName": "rev",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updated_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "edit_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_user_edit_anchor_id_target_key_field",
+            "unique": true,
+            "columnNames": [
+              "anchor_id",
+              "target_key",
+              "field"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_user_edit_anchor_id_target_key_field` ON `${TABLE_NAME}` (`anchor_id`, `target_key`, `field`)"
+          },
+          {
+            "name": "index_user_edit_anchor_id_is_orphaned",
+            "unique": false,
+            "columnNames": [
+              "anchor_id",
+              "is_orphaned"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_user_edit_anchor_id_is_orphaned` ON `${TABLE_NAME}` (`anchor_id`, `is_orphaned`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "anchor",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "anchor_id"
+            ],
+            "referencedColumns": [
+              "anchor_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "feedback",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`op_id` TEXT NOT NULL, `anchor_id` TEXT, `photo_id` TEXT, `topic` TEXT NOT NULL, `action` TEXT NOT NULL, `weight` REAL NOT NULL, `created_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`op_id`), FOREIGN KEY(`anchor_id`) REFERENCES `anchor`(`anchor_id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "opId",
+            "columnName": "op_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anchorId",
+            "columnName": "anchor_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "topic",
+            "columnName": "topic",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "action",
+            "columnName": "action",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weight",
+            "columnName": "weight",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "created_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "op_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_feedback_topic_created_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "topic",
+              "created_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_feedback_topic_created_at_epoch_ms` ON `${TABLE_NAME}` (`topic`, `created_at_epoch_ms`)"
+          },
+          {
+            "name": "index_feedback_anchor_id",
+            "unique": false,
+            "columnNames": [
+              "anchor_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_feedback_anchor_id` ON `${TABLE_NAME}` (`anchor_id`)"
+          },
+          {
+            "name": "index_feedback_photo_id",
+            "unique": false,
+            "columnNames": [
+              "photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_feedback_photo_id` ON `${TABLE_NAME}` (`photo_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "anchor",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "anchor_id"
+            ],
+            "referencedColumns": [
+              "anchor_id"
+            ]
+          },
+          {
+            "table": "photo",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "background_job",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`job_key` TEXT NOT NULL, `photo_id` TEXT, `anchor_id` TEXT, `job_kind` TEXT NOT NULL, `input_rev` INTEGER NOT NULL, `payload_json` TEXT, `state` TEXT NOT NULL, `lease_until_epoch_ms` INTEGER, `lease_token` TEXT, `attempt` INTEGER NOT NULL, `next_run_epoch_ms` INTEGER NOT NULL, `last_error` TEXT, PRIMARY KEY(`job_key`), FOREIGN KEY(`photo_id`) REFERENCES `photo`(`photo_id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`anchor_id`) REFERENCES `anchor`(`anchor_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "jobKey",
+            "columnName": "job_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "photoId",
+            "columnName": "photo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "anchorId",
+            "columnName": "anchor_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "jobKind",
+            "columnName": "job_kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inputRev",
+            "columnName": "input_rev",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payloadJson",
+            "columnName": "payload_json",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "leaseUntilEpochMs",
+            "columnName": "lease_until_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "leaseToken",
+            "columnName": "lease_token",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "attempt",
+            "columnName": "attempt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nextRunEpochMs",
+            "columnName": "next_run_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastError",
+            "columnName": "last_error",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "job_key"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_background_job_state_next_run_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "next_run_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_background_job_state_next_run_epoch_ms` ON `${TABLE_NAME}` (`state`, `next_run_epoch_ms`)"
+          },
+          {
+            "name": "index_background_job_state_lease_until_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "lease_until_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_background_job_state_lease_until_epoch_ms` ON `${TABLE_NAME}` (`state`, `lease_until_epoch_ms`)"
+          },
+          {
+            "name": "index_background_job_photo_id",
+            "unique": false,
+            "columnNames": [
+              "photo_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_background_job_photo_id` ON `${TABLE_NAME}` (`photo_id`)"
+          },
+          {
+            "name": "index_background_job_anchor_id",
+            "unique": false,
+            "columnNames": [
+              "anchor_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_background_job_anchor_id` ON `${TABLE_NAME}` (`anchor_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "photo",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "photo_id"
+            ],
+            "referencedColumns": [
+              "photo_id"
+            ]
+          },
+          {
+            "table": "anchor",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "anchor_id"
+            ],
+            "referencedColumns": [
+              "anchor_id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e449a7091cd5cc3cf686de0b8e4ba1da')"
+    ]
+  }
+}
